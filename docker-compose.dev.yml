@@ -1,0 +1,33 @@
+
+services:
+
+  postgres:
+    image: postgres:17.6
+    restart: on-failure
+    ports:
+      - "5411:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    mem_limit: 128m
+
+  redis:
+    image: redis:8.2.1
+    restart: on-failure
+
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+
+
